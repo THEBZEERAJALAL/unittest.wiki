@@ -111,7 +111,4 @@ If the script file defines a test suite, first create an instance of TextTestRun
 
 
 
-***
-****
-***
-***
+
