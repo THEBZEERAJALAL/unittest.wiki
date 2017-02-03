@@ -156,7 +156,7 @@ If the script file defines a test suite, first create an instance of TextTestRun
 
     fooRunner = unittest.TextTestRunner()
     fooRunner.run(fooSuite)
-##Running the tests from comandline:
+##1.6 Running the tests from comandline:
 The unittest module can be used from the command line to run tests from modules, classes or even individual test methods:
 
     python -m unittest test_module1 test_module2
@@ -179,7 +179,7 @@ For a list of all the command-line options:
 
     python -m unittest -h
 
-##The Advantage of unittest framework over Nose:
+##1.7 The Advantage of unittest framework over Nose:
 * unittest allows a [skipif](https://docs.python.org/2/library/unittest.html#unittest.skip) function. It is absentin Nose 
 * Unittest allows expcted failure, Nose doesn't deal with expexted failures.
 * We can easily parallelize the test runs. But in Nose its difficult to parallelize the tests runs.
