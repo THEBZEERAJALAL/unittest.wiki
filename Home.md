@@ -1,7 +1,59 @@
 #1.Unittest
 
 ***
-Unittest is a frameworks which can be used in many languages. Python's unittest module, Sometimes referred to as 'PyUnit', is based on the XUnit framework design. Unittest supports fixtures, test suites, and a test runner to enable automated testing for your code.     
+Unittest is a frameworks which can be used in many languages. Python's unittest module, Sometimes referred to as 'PyUnit', is based on the XUnit framework design. Unittest supports fixtures, test suites, and a test runner to enable automated testing for your code. 
+##1.1 Basic Test Structure   
+
+Tests, as defined by unittest, have two parts: code to manage test "fixtures", and the test itself. Individual tests are created by subclassing TestCase and overriding or adding appropriate methods. For example,
+
+    import unittest
+
+    class SimplisticTest(unittest.TestCase):
+
+        def test(self):
+            self.assertTrue(True)
+
+    if __name__ == '__main__':
+        unittest.main()
+In this case, the SimplisticTest has a single test() method, which would fail if True is ever False.
+
+###Running Tests
+
+The easiest way to run unittest tests is to include:
+
+    if __name__ == '__main__':
+        unittest.main()
+at the bottom of each test file, then simply run the script directly from the command line:
+
+    $ python3 test_simple.py
+
+.
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+
+    OK
+This abbreviated output includes the amount of time the tests took, along with a status indicator for each test (the "." on the first line of output means that a test passed). For more detailed test results, include the -v option:
+
+    $ python3 test_simple.py -v
+
+    test (__main__.SimplisticTest) ... ok
+
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.000s
+
+    OK
+Test Outcomes
+
+Tests have 3 possible outcomes:
+
+    ok
+The test passes.
+
+    FAIL
+The test does not pass, and raises an AssertionError exception.
+
+    ERROR
+  
 ##1.1 Test Fixtures
 A test fixture  is also known as a test context, It is a set of preconditions or state needed to run a test. The developer should set up a known good state before the tests, and return to the original state after the tests. This may involve, for example, creating temporary or proxy databases, directories, or starting a server process. In unittest , the environment in which a test case runs is called the test fixture, and the base TestCase class defines two methods: ***setUp()***, which is called before a test is run, and ***tearDown()***, which is called after the test case has completed. These are present to deal with anything involved in creating or cleaning up the test fixture
 ### Example:    
@@ -107,6 +159,37 @@ If the script file defines a test suite, first create an instance of TextTestRun
 
     fooRunner = unittest.TextTestRunner()
     fooRunner.run(fooSuite)
+##Running the tests from comandline:
+The unittest module can be used from the command line to run tests from modules, classes or even individual test methods:
+
+    python -m unittest test_module1 test_module2
+    python -m unittest test_module.TestClass
+    python -m unittest test_module.TestClass.test_method
+You can pass in a list with any combination of module names, and fully qualified class or method names.
+
+Test modules can be specified by file path as well:
+
+    python -m unittest tests/test_something.py
+This allows you to use the shell filename completion to specify the test module. The file specified must still be importable as a module. The path is converted to a module name by removing the ‘.py’ and converting path separators into ‘.’. If you want to execute a test file that isn’t importable as a module you should execute the file directly instead.
+
+You can run tests with more detail (higher verbosity) by passing in the -v flag:
+
+    python -m unittest -v test_module
+When executed without arguments Test [Discovery](https://docs.python.org/3.5/library/unittest.html#unittest-test-discovery) is started:
+
+    python -m unittest
+For a list of all the command-line options:
+
+    python -m unittest -h
+
+##The Advantage of unittest framework over Nose:
+* unittest allows a [skipif](https://docs.python.org/2/library/unittest.html#unittest.skip) function. It is absentin Nose 
+* Unittest allows expcted failure, Nose doesn't deal with expexted failures.
+* We can easily parallelize the test runs. But in Nose its difficult to parallelize the tests runs.
+
+
+
+
 
 
 
